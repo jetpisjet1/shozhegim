@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Шөжегіме</title>
+<meta name="claude:search" content="Қазақ тіліндегі туған күнге арналған романтикалық бір беттік сайт. Раушанды түртіп аштыруға, гүлдерден тілек оқуға, 28 секундтық санақты бастауға, торттағы шамдарды сөндіруге болады. Таңғы қызғылт реңктен жұлдызды түнге ауысатын нәзік түстер, күлтелер, фотосуреттер. Birthday card, love letter page.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Golos+Text:wght@400;600&display=swap">
+<style>
+:root{
+  --wine:#5b1535; --rose:#d63c72; --blush:#ffe3ea; --milk:#fff8f9; --gold:#ffd9a0;
+  --script:"Cormorant Garamond",Georgia,serif; --name:"Pacifico",cursive; --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#1b0d33;color:var(--wine);font:17px/1.7 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:400;text-wrap:balance}
+h2{font:italic 600 clamp(40px,5.6vw,68px)/1.08 var(--script)}
+p{margin:0;max-width:58ch;text-wrap:pretty}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:12px}
+
+/* Таңнан түнге дейін: әр бөлімнің түсі келесісіне үзіліссіз ұласады */
+section{position:relative;padding:clamp(72px,9vw,120px) max(20px,calc((100vw - 1160px)/2))}
+.btn{background:var(--milk);color:var(--rose);font-weight:600;padding:14px 28px;border-radius:99px;box-shadow:0 8px 30px #ff7da866;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn[disabled]{opacity:.7;cursor:default}
+.photo{position:relative;overflow:hidden;border-radius:6px;display:block}
+
+/* 1. Раушан */
+.hero{background:radial-gradient(circle at 74% 48%,#fff 0,#ffffff00 42%),linear-gradient(#fff1f3,#ffd7e1);min-height:100svh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;overflow:hidden}
+.hero h1{font:500 clamp(30px,3.7vw,50px)/1.15 var(--serif)}
+.hero h1 b{display:block;font:400 clamp(70px,9vw,124px)/1.35 var(--name);color:var(--rose);margin:0 0 .02em -.03em;white-space:nowrap}
+.hero p{margin-top:20px;max-width:34ch;min-height:5.1em;font-size:18px}
+#bloom{display:block;width:min(100%,74svh,600px);margin:auto;border-radius:50%}
+#bloom svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 18px 34px #c2265c44)}
+#bloom g,#bloom image{transform-origin:0 0}
+.ring{transition:transform 1.5s cubic-bezier(.2,.9,.25,1)}
+.heart{transform:scale(1.25)}
+.r1{transform:scale(.44) rotate(-70deg)}
+.r2{transform:scale(.55) rotate(50deg)}
+.r3{transform:scale(.84) rotate(-30deg)}
+.heart{transition:transform 1.4s cubic-bezier(.3,.8,.3,1),opacity 1s .1s}
+.pic{transform:scale(0);transition:transform 1.3s .25s cubic-bezier(.25,1.3,.4,1)}
+#bloom.s1 .r3{transform:none}#bloom.s1 .r2{transform:scale(.8) rotate(20deg)}#bloom.s1 .r1{transform:scale(.66) rotate(-40deg)}
+#bloom.s2 .r2{transform:none}#bloom.s2 .r1{transform:scale(.8) rotate(-15deg)}
+#bloom.s3 .r1{transform:none}
+#bloom.s3 .heart{transform:scale(2.1) rotate(60deg);opacity:0}
+#bloom.s3 .pic{transform:none}
+.breath{animation:breath 3.4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.045)}}
+#bloom.s3 .breath{animation-duration:7s}
+
+/* 2. Хат */
+.letter{background:linear-gradient(#ffd7e1,#ffc6d5)}
+.paper{position:relative;max-width:780px;margin:auto;background:var(--milk);padding:clamp(44px,7vw,88px) clamp(26px,7vw,92px);border-radius:4px;box-shadow:0 30px 80px #b82f6438;transform:rotate(-1deg)}
+.paper h2{color:var(--rose)}
+.paper p{margin-top:1.1em;font:500 clamp(21px,2.1vw,25px)/1.5 var(--serif)}
+.paper .sign{font:italic 600 clamp(27px,3.4vw,38px)/1.25 var(--script);color:var(--rose)}
+.paper>svg{position:absolute;width:clamp(96px,17vw,170px);right:-3%;top:-48px}
+.paper>svg+svg{right:auto;left:-4%;top:auto;bottom:-50px;width:clamp(76px,13vw,130px)}
+
+/* 3. Сәттер */
+.memories{background:linear-gradient(#ffc6d5,#ffe0dc 45%,#fbb9c9)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.cols>div{display:flex;flex-direction:column;justify-content:space-between;gap:38px}
+.intro p{margin-top:16px}
+figure{margin:0;background:var(--milk);padding:14px 14px 22px;border-radius:6px;box-shadow:0 18px 44px #a12c5a30;transition:transform .35s}
+.cols>div>figure:nth-of-type(odd){transform:rotate(-1.4deg)}
+.cols>div>figure:nth-of-type(even){transform:rotate(1.3deg)}
+figure:hover{transform:none!important}
+figure .photo{aspect-ratio:3/4;border-radius:3px}
+figure.wide .photo{aspect-ratio:4/3}
+figcaption{padding:16px 6px 0;line-height:1.5;font-size:16px}
+figcaption strong{display:block;font:italic 600 27px/1.15 var(--script);color:var(--rose);margin-bottom:6px}
+#live{width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+#live i{position:absolute;inset:0;background:url(img/5.jpg) 0 0/200% auto;visibility:hidden}
+#live.on i{visibility:visible}
+#live img{pointer-events:none}
+.spot{position:absolute;left:60%;top:26%;width:20%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;z-index:1;box-shadow:0 0 22px #ff7da8;animation:breath 2s infinite}
+.tag{position:absolute;left:14px;right:14px;top:14px;background:var(--milk);padding:11px 16px;border-radius:16px;font-size:15px;line-height:1.4;z-index:1;transform:translateY(-160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.spot[aria-expanded=true]+.tag{transform:none}
+
+/* 4. Өзің */
+.you{background:linear-gradient(#fbb9c9,#f59ab6);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,84px);align-items:center}
+.you .photo{box-shadow:0 0 0 10px var(--milk),0 26px 70px #a81f5655}
+#glow{aspect-ratio:3/4.4;border-radius:999px 999px 18px 18px;cursor:crosshair;margin-top:40px}
+.you h2{color:#8a1244}
+.you h2+p{margin-top:12px}
+.you .cafe{aspect-ratio:3/4;border-radius:18px 18px 999px 999px}
+.you .cafe img{object-position:50% 40%}
+.you .quote{font:500 clamp(24px,2.7vw,34px)/1.35 var(--serif);margin-bottom:44px}
+
+/* 5. 28 секунд */
+.wait{background:linear-gradient(#f59ab6,#b2386f 180px,#6d2160 70%,#4a1a55);color:var(--milk);padding-top:230px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,80px);align-items:center}
+.wait .photo{aspect-ratio:9/15;border-radius:22px;box-shadow:0 0 70px #ff8fb055}
+.wait h2+p{margin-top:14px}
+.lamp{display:flex;align-items:center;gap:26px;margin:18px 0}
+#num{font:500 clamp(100px,13vw,170px)/1 var(--serif);color:#ffb3c9;font-variant-numeric:lining-nums tabular-nums;min-width:1em;text-shadow:0 0 44px #ff5c93}
+.go #num{color:#c9ffd9;text-shadow:0 0 44px #4be08a}
+#words{display:flex;flex-wrap:wrap;gap:2px 20px;min-height:262px;align-content:flex-start;margin:14px 0 0;padding:0;list-style:none;font:italic 600 clamp(23px,2.4vw,31px)/1.4 var(--script)}
+#words li{animation:pop .6s ease-out}
+#words li:nth-child(3n+1){color:var(--gold)}
+#words li:nth-child(3n+2){color:#ffb3c9}
+@keyframes pop{from{transform:scale(.6);opacity:0;filter:blur(6px)}}
+#open{font:500 clamp(23px,2.5vw,30px)/1.35 var(--serif);margin-top:18px;min-height:2.7em}
+
+/* 6. Гүлдер */
+.flowers{background:linear-gradient(#4a1a55,#2b1147);color:var(--milk)}
+.flowers h2{text-align:center}
+.flowers>p{margin:12px auto 0;text-align:center}
+#roses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
+#roses button{min-height:230px;display:grid;place-items:center;text-align:center;border-radius:26px}
+#roses button:last-child{grid-column:span 2}
+#roses svg{width:min(100%,190px);filter:drop-shadow(0 0 22px #ff6d9d66);transition:transform .6s cubic-bezier(.3,1.4,.4,1)}
+#roses button:hover svg{transform:rotate(18deg) scale(1.07)}
+#roses .got{background:var(--milk);color:var(--wine);padding:24px 20px;font:500 22px/1.35 var(--serif);animation:pop .6s ease-out;box-shadow:0 0 50px #ff8fb055}
+#roses .got:last-child{font:italic 600 clamp(25px,3vw,36px)/1.25 var(--script);color:var(--rose)}
+
+/* 7. Торт пен жұлдыздар */
+.night{background:linear-gradient(#2b1147,#1b0d33 45%);color:var(--milk);min-height:max(100svh,800px);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding-bottom:60px}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.night>*:not(#sky){position:relative}
+.night p{margin-top:14px;min-height:3.4em}
+.cake{margin-top:auto;padding-top:210px;width:min(100%,400px)}
+.candles{display:flex;justify-content:center;gap:0;margin-bottom:-14px;position:relative}
+.candles button{width:46px;height:104px;position:relative}
+.candles button::before{content:"";position:absolute;left:18px;bottom:0;width:10px;height:58px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#fff,#ffc4d5)}
+.candles button::after{content:"";position:absolute;left:14px;top:10px;width:18px;height:34px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 12%,#ffe08a 45%,#ff9a5a);box-shadow:0 0 40px 14px #ffb87a77;animation:flick .6s infinite alternate;transform-origin:50% 100%;transition:opacity .3s}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+.candles .out::after{opacity:0}
+.cake svg{display:block;width:100%}
+#again{margin-top:26px}
+footer{background:#1b0d33;color:#ffc4d5;text-align:center;padding:10px 20px 110px;font:italic 600 38px/1.2 var(--script)}
+
+/* Жүрек-серік пен әуен */
+#pal{position:fixed;right:14px;bottom:14px;width:58px;height:58px;z-index:5;background:var(--milk);border-radius:50%;box-shadow:0 6px 24px #a81f5655;display:grid;place-items:center}
+#pal svg{width:34px;height:34px;overflow:visible;animation:beat 1.6s infinite}
+@keyframes beat{0%,40%,100%{transform:none}14%{transform:scale(1.18)}28%{transform:scale(1.02)}34%{transform:scale(1.12)}}
+#say{position:fixed;right:16px;bottom:84px;z-index:5;background:var(--milk);color:var(--wine);padding:12px 18px;border-radius:20px 20px 4px 20px;max-width:260px;font-size:15px;line-height:1.45;box-shadow:0 8px 30px #a81f5644;opacity:0;pointer-events:none;transition:opacity .25s}
+#say.on{opacity:1}
+#music{position:fixed;right:14px;top:14px;z-index:6;background:var(--milk);color:var(--rose);border-radius:99px;min-width:48px;height:48px;padding:0 18px 0 13px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;box-shadow:0 6px 24px #a81f5640}
+#music svg{width:22px;height:22px}
+#music[aria-pressed=true]{background:var(--rose);color:#fff}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:16px;text-align:center;padding-top:66px;padding-bottom:40px;background:radial-gradient(circle at 50% 70%,#fff 0,#ffffff00 50%),linear-gradient(#fff1f3,#ffd7e1)}
+  .hero h1 b{font-size:min(18.5vw,130px);margin-left:0}
+  .hero p{margin:10px auto 0;min-height:5.1em;font-size:17px}
+  #bloom{width:min(88vw,46svh)}
+  .you,.wait,.cols{grid-template-columns:minmax(0,1fr)}
+  .cols>div,.cols{gap:36px}
+  .cols figure:not(.wide){width:90%}
+  .cols figure:nth-of-type(even):not(.wide){margin-left:auto}
+  #glow,.you .cafe{width:92%;margin-inline:auto}
+  .wait .photo{aspect-ratio:4/5}
+  .wait .photo img{object-position:50% 30%}
+  #roses{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #roses button{min-height:190px}
+  #roses .got{padding:18px 12px;font-size:20px}
+  #words{min-height:370px;gap:2px 16px}
+  #music{padding:0;justify-content:center}#music span{position:absolute;opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<button id="music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v12.3A4 4 0 1 0 11 19V8l8-1.8v6.1A4 4 0 1 0 21 16V1z"/></svg><span>Әуен</span></button>
+
+<main>
+<section class="hero">
+  <div>
+    <h1><b>Шөжегім,</b> туған күнің құтты болсын!</h1>
+    <p id="hint" aria-live="polite">Мына раушанды үш рет ақырын түртіп көрші. Күлтелерінің арасында бір сыр жасырулы.</p>
+  </div>
+  <button id="bloom" aria-label="Раушанды аштыру">
+    <svg viewBox="-250 -250 500 500" aria-hidden="true">
+      <defs>
+        <radialGradient id="pg1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="245"><stop offset=".4" stop-color="#e0487c"/><stop offset="1" stop-color="#ffc3d4"/></radialGradient>
+        <radialGradient id="pg2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="205"><stop offset=".4" stop-color="#cf2f68"/><stop offset="1" stop-color="#ff9dbb"/></radialGradient>
+        <radialGradient id="pg3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="165"><stop offset=".3" stop-color="#b71c54"/><stop offset="1" stop-color="#fb7ba2"/></radialGradient>
+        <clipPath id="cp"><circle r="122"/></clipPath>
+      </defs>
+      <g class="breath"><g class="ring r1"></g><g class="ring r2"></g><g class="ring r3"></g>
+        <g class="heart"></g>
+        <g class="pic"><circle r="128" fill="#fff8f9"/><image href="img/6.jpg" x="-190" y="-243" width="350" height="467" clip-path="url(#cp)"/></g>
+      </g>
+    </svg>
+  </button>
+</section>
+
+<section class="letter">
+  <div class="paper">
+    <h2>Айналайын шөжегім!</h2>
+    <p>Бүгін таң да ерекше атты. Күн көкжиектен асықпай көтеріліп, алғашқы шуағын сенің терезеңе сыйлады. Өйткені бұл күні дүниеге сен келдің, ал менің тағдырыма жарық түсті.</p>
+    <p>Күлкің көктемгі бұлақтың сыңғырындай, жанарың тұнық көлге түскен ай сәулесіндей. Қасыңда жүрсем, ұзақ жол қысқарып, суық кеш жылынып сала береді.</p>
+    <p>Бақыт деген алыстағы асқар тау емес екен. Ол сенің алақаныңның жылуы, маңдайыңнан сүйген бір сәттің тыныштығы екен.</p>
+    <p class="sign">Бағыма біткен жан сәулем, мәңгі осылай күліп жүрші.</p>
+  </div>
+</section>
+
+<section class="memories">
+  <div class="cols">
+    <div>
+      <div class="intro"><h2>Жүректе сақталған сәттер</h2><p>Уақыт зымырап өтеді, ал кей сәттер жүрекке мәңгілікке ұялап қалады.</p></div>
+      <figure><div class="photo"><img src="img/1.jpg" alt="Түнгі көлікте ұстасқан қолдар"></div><figcaption><strong>Түнгі сағат 1:28</strong>Қала маужырап ұйқыға кеткен. Ал менің алақанымда сенің алақаның.</figcaption></figure>
+      <figure><button class="photo" id="live" aria-label="Суретті тірілту"><img src="img/3.jpg" alt="Көліктегі түнгі селфи" draggable="false"><i></i></button><figcaption><strong>Бір сәт байсалды, бір сәт бала</strong>Суретті басып тұршы, тіріліп кетеді.</figcaption></figure>
+    </div>
+    <div>
+      <figure><div class="photo"><img loading="lazy" src="img/2.jpg" alt="Кітап дүкеніндегі айна алдында"></div><figcaption><strong>Кітаптар арасында</strong>Мың кітаптың ортасында тұрып, ең әдемі хикаяны қасымнан таптым.</figcaption></figure>
+      <figure class="wide"><div class="photo"><img loading="lazy" src="img/9.jpg" alt="Түнгі серуендегі селфи"></div><figcaption><strong>Түнгі серуен</strong>Түн қараңғы болса да, маған сенің жүзіңнің жарығы жетті.</figcaption></figure>
+      <figure><div class="photo"><img loading="lazy" src="img/7.jpg" alt="Қысқы мұз айдынында"></div><figcaption><strong>Мұз үстінде</strong>Аяз қысқан сайын бір-бірімізге жақындай түстік.</figcaption></figure>
+    </div>
+    <div>
+      <figure><div class="photo"><img loading="lazy" src="img/4.jpg" alt="Той залындағы айна алдында"></div><figcaption><strong>Айна алдында</strong>Айна да сені көріп, бір сәт көз алмай қалғандай.</figcaption></figure>
+      <figure><div class="photo"><img loading="lazy" src="img/12.jpg" alt="Кешкі орындықта, артта көліктегі дос"><button class="spot" aria-expanded="false" aria-label="Артта кім отыр?"></button><div class="tag" aria-live="polite">Махаббатымыздың ресми куәгері. Бәрін көрді, ешкімге айтпайды.</div></div><figcaption><strong>Оңаша отырмыз деп ойлаппыз</strong>Артымызға мұқият қарашы.</figcaption></figure>
+      <figure class="wide"><div class="photo"><img loading="lazy" src="img/11.jpg" alt="Жартылай түскен селфи"></div><figcaption><strong>Жарты кадр</strong>Кадрға жартымыз ғана сыйыпты, бірақ бақытымыз бүтін.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="you">
+  <div>
+    <h2>Жүзіңе жұлдыз қонған</h2>
+    <p>Суретті саусағыңмен сипап көрші: жұлдыздар төгіледі.</p>
+    <div class="photo" id="glow"><img loading="lazy" src="img/8.jpg" alt="Жүзі жұлдыздай жарқыраған портрет" draggable="false"></div>
+  </div>
+  <div>
+    <p class="quote">Сен ойға шомып, алысқа қарап отырсың. Ал мен саған қарап отырып, іздегенімнің бәрін тапқанымды түсінемін.</p>
+    <div class="photo cafe"><img loading="lazy" src="img/13.jpg" alt="Кафеде ойланып отырған сәт"></div>
+  </div>
+</section>
+
+<section class="wait" id="wait">
+  <div class="photo"><img loading="lazy" src="img/10.jpg" alt="Қысқы көшеде кофе ұстаған сәт, артта бағдаршамда 28 саны"></div>
+  <div>
+    <h2>Бағдаршам «28 секунд күт» деді</h2>
+    <p>Ал маған бұл уақыт саған жиырма сегіз рет еркелетіп ат қоюға жетеді. Санап көрейік пе?</p>
+    <div class="lamp"><span id="num">28</span><button class="btn" id="start">Санақты бастау</button></div>
+    <ul id="words"></ul>
+    <p id="open" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="flowers">
+  <h2>Жеті гүл, жеті тілек</h2>
+  <p>Саған арнап гүл тердім. Әрқайсысын түртіп көрші, ішінде бір-бір тілек бар.</p>
+  <div id="roses"></div>
+</section>
+
+<section class="night">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <h2 id="wishT">Көзіңді жұмып, тілек тіле</h2>
+  <p id="wishP" aria-live="polite">Сосын шамдарды бір-бірлеп түртіп сөндір. Тілегіңді ешкімге айтпа, тек жұлдыздар білсін.</p>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <svg viewBox="0 0 400 250" role="img" aria-label="Туған күн торты">
+      <defs><path id="h" d="M0 9C-22-6-13-22 0-12 13-22 22-6 0 9z"/></defs>
+      <ellipse cx="200" cy="234" rx="190" ry="14" fill="#fff8f9"/>
+      <path d="M40 126h320v96q0 10-10 10H50q-10 0-10-10z" fill="#f78fb0"/>
+      <path d="M36 118q0-10 10-10h308q10 0 10 10v26a16 16 0 0 1-32 0 16 16 0 0 1-32 12 17 17 0 0 1-34-4 16 16 0 0 1-32 8 17 17 0 0 1-34-6 16 16 0 0 1-32 8 17 17 0 0 1-34-8 16 16 0 0 1-32 4 17 17 0 0 1-32-8 14 14 0 0 1-28-4z" fill="#fff8f9"/>
+      <path d="M92 22h216v86H92z" fill="#ffb3c9"/>
+      <path d="M88 20q0-10 10-10h204q10 0 10 10v20a15 15 0 0 1-30 4 16 16 0 0 1-32 6 16 16 0 0 1-32-6 16 16 0 0 1-32 8 16 16 0 0 1-32-6 16 16 0 0 1-32-2 13 13 0 0 1-34-6z" fill="#fff8f9"/>
+      <g fill="#d63c72"><use href="#h" x="130" y="88"/><use href="#h" x="200" y="88"/><use href="#h" x="270" y="88"/></g>
+      <g fill="#fff8f9"><use href="#h" x="80" y="204"/><use href="#h" x="140" y="204"/><use href="#h" x="200" y="204"/><use href="#h" x="260" y="204"/><use href="#h" x="320" y="204"/></g>
+    </svg>
+  </div>
+  <button class="btn" id="again" hidden>Шамдарды қайта жағу</button>
+</section>
+</main>
+<footer>Шөжегіме, шексіз махаббатпен</footer>
+
+<div id="say" role="status"></div>
+<button id="pal" aria-label="Жүрек сөзін тыңдау"><svg viewBox="0 0 32 30" aria-hidden="true"><defs><linearGradient id="fill" x1="0" y1="1" x2="0" y2="0"><stop id="f1" offset="0" stop-color="#d63c72"/><stop id="f2" offset="0" stop-color="#ffd3df"/></linearGradient></defs><path d="M16 29C-8 13 4-5 16 5 28-5 40 13 16 29z" fill="url(#fill)"/></svg></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $ = s => document.querySelector(s), rnd = (a, b) => a + Math.random() * (b - a);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL = ['#ff9dbb', '#ffd3df', '#f7698f', '#fff3f6', '#d63c72'];
+
+/* ---------- Дыбыс: музыкалық қобдиша ---------- */
+let ac, bus;
+const audio = () => {
+  if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); bus = ac.createGain(); bus.gain.value = .5; bus.connect(ac.destination); }
+  ac.resume(); return ac;
+};
+const bell = (f, at, vol = .3) => [[1, 1, 2.2], [3, .18, .7], [5.4, .06, .3]].map(([k, v, d]) => {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = f * k; g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(vol * v, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + d);
+  o.connect(g).connect(bus); o.start(at); o.stop(at + d); return o;
+});
+const chime = () => { try { audio(); [0, 4, 7].forEach((n, i) => bell(784 * 2 ** (n / 12), ac.currentTime + i * .08, .13)); } catch {} };
+// «Туған күн» әуені: [жарты тон, ұзақтық]
+const TUNE = [[0,.75],[0,.25],[2,1],[0,1],[5,1],[4,2],[0,.75],[0,.25],[2,1],[0,1],[7,1],[5,2],[0,.75],[0,.25],[12,1],[9,1],[5,1],[4,1],[2,1],[10,.75],[10,.25],[9,1],[5,1],[7,1],[5,3]];
+let live = [], loop;
+const play = () => {
+  let t = ac.currentTime + .1; live = [];
+  for (const [n, d] of TUNE) {
+    const len = d * .62;
+    live.push(...bell(523.25 * 2 ** (n / 12), t));
+    if (d >= 1) live.push(...bell(261.63 * 2 ** (n / 12), t + .02, .1));
+    t += len;
+  }
+  loop = setTimeout(play, (t - ac.currentTime + 1.2) * 1000);
+};
+$('#music').onclick = e => {
+  const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on);
+  if (on) { audio(); play(); } else { clearTimeout(loop); live.forEach(s => { try { s.stop(); } catch {} }); }
+};
+
+/* ---------- Шашу мен жұлдыз ұшқыны ---------- */
+const fx = $('#fx'), fc = fx.getContext('2d'); let bits = [], running = false;
+const fit = c => { const r = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; c.width = w * r; c.height = h * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); return [w, h]; };
+let [FW, FH] = fit(fx);
+const star = (c, r) => { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? r * .28 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.fill(); };
+const draw = () => {
+  fc.clearRect(0, 0, FW, FH);
+  bits = bits.filter(p => p.life > 0 && p.y < FH + 40 && p.y > -FH * 1.5);
+  for (const p of bits) {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .99; p.a += p.s; p.life--;
+    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.a); fc.fillStyle = p.c; fc.globalAlpha = Math.min(1, p.life / 25);
+    if (p.star) star(fc, p.r);
+    else if (p.heart) { const r = p.r; fc.beginPath(); fc.moveTo(0, r); fc.bezierCurveTo(-r * 2.4, -r * .6, -r * 1.2, -r * 2, 0, -r * .7); fc.bezierCurveTo(r * 1.2, -r * 2, r * 2.4, -r * .6, 0, r); fc.fill(); }
+    else { const r = p.r; fc.scale(1, .55 + .45 * Math.sin(p.life / 22)); fc.beginPath(); fc.moveTo(0, r * 1.2); fc.bezierCurveTo(-r * 1.5, r * .2, -r, -r * 1.3, 0, -r * .8); fc.bezierCurveTo(r, -r * 1.3, r * 1.5, r * .2, 0, r * 1.2); fc.fill(); }
+    fc.restore();
+  }
+  if (bits.length) requestAnimationFrame(draw); else running = false;
+};
+const add = list => { if (calm) return; bits.push(...list); if (bits.length > 420) bits.splice(0, bits.length - 420); if (!running) { running = true; requestAnimationFrame(draw); } };
+const burst = (x, y, n = 40) => add(Array.from({ length: n }, () => ({ x, y, vx: rnd(-7, 7), vy: rnd(-11, -2), g: .16, a: rnd(0, 6), s: rnd(-.08, .08), r: rnd(6, 13), c: COL[rnd(0, 5) | 0], life: rnd(90, 170), heart: Math.random() < .35 })));
+const petal = y => ({ x: rnd(-40, FW), y, vx: rnd(.2, 1.2), vy: rnd(.9, 2), g: .004, a: rnd(0, 6), s: rnd(-.03, .03), r: rnd(6, 12), c: COL[rnd(0, 3) | 0], life: 700 });
+const rain = (n = FW / 14) => add(Array.from({ length: Math.min(n, 90) }, () => petal(rnd(-FH * .9, -20))));
+// Анда-санда бір күлте қалқып түседі
+setInterval(() => { if (!document.hidden && bits.length < 14) add([petal(-20)]); }, 1100);
+const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+/* ---------- Раушан ---------- */
+const PETAL = 'M0 0C-62-34-92-150-50-222-34-246-12-240 0-228 12-240 34-246 50-222 92-150 62-34 0 0Z';
+const ring = (n, k, fill, off = 0) => Array.from({ length: n }, (_, i) => `<path d="${PETAL}" transform="rotate(${off + i * 360 / n}) scale(${k})" fill="${fill}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join('');
+const bud = [[0, 0, 96, '#c9265f'], [-10, 8, 76, '#dd3f77'], [9, 2, 60, '#b71c54'], [-3, -5, 45, '#e85d8a'], [5, 3, 30, '#a3164a'], [0, -1, 15, '#f083a5']].map(([x, y, q, c], i) => `<ellipse cx="${x}" cy="${y}" rx="${q}" ry="${q * .9}" fill="${c}" transform="rotate(${i * 50})"/>`).join('');
+$('.r1').innerHTML = ring(9, 1, 'url(#pg1)'); $('.r2').innerHTML = ring(8, .84, 'url(#pg2)', 20); $('.r3').innerHTML = ring(7, .67, 'url(#pg3)', 8); $('.heart').innerHTML = bud;
+const rose = (a, b, c) => `<svg viewBox="-250 -250 500 500" aria-hidden="true">${ring(8, 1, a)}${ring(7, .78, b, 22)}${ring(6, .55, a, 5)}<circle r="66" fill="${c}"/><circle cx="-6" cy="5" r="46" fill="${b}"/><circle cx="5" cy="-2" r="27" fill="${c}"/><circle r="11" fill="${a}"/></svg>`;
+$('.paper').insertAdjacentHTML('beforeend', rose('#ffc3d4', '#ff9dbb', '#d63c72') + rose('#ffdfc9', '#ffc4b0', '#ef8a86'));
+
+const bloom = $('#bloom'), hint = $('#hint'); let taps = 0;
+bloom.onclick = () => {
+  taps++; chime();
+  if (taps < 4) bloom.classList.add('s' + taps);
+  if (taps === 1) hint.textContent = 'Көрдің бе, сенің жылуыңды сезіп, күлтелерін жая бастады. Тағы бір рет…';
+  else if (taps === 2) hint.textContent = 'Сәл ғана қалды. Соңғы рет түртші.';
+  else if (taps === 3) {
+    bloom.setAttribute('aria-label', 'Ашылған раушан, ортасында екеуміздің суретіміз');
+    hint.textContent = 'Гүлдің жүрегінде біз екенбіз. Ал менің жүрегімде тек сен барсың.';
+    burst(...mid(bloom), 80); setTimeout(rain, 700);
+  } else burst(...mid(bloom), 26);
+};
+
+/* ---------- Жүрек: бет төмендеген сайын толады ---------- */
+const pal = $('#pal'), say = $('#say'); let hush, line = 0, lastY = scrollY;
+const LINES = ['Мен сені әр күн сайын қайта сүйемін.', 'Сен күлсең, маған күн шығады.', 'Дүниедегі ең жылы мекенім сенің құшағың.', 'Қайда жүрсем де, ойымның ұшы өзіңе барады.', 'Сенімен өткен әр сәт маған сый.', 'Сен менің ең әдемі кездейсоқтығымсың.'];
+const move = () => {
+  for (const p of bits) p.y -= scrollY - lastY; // күлтелер бетпен бірге жылжиды
+  lastY = scrollY;
+  const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+  $('#f1').setAttribute('offset', p); $('#f2').setAttribute('offset', p);
+};
+addEventListener('scroll', move, { passive: true });
+pal.onclick = () => {
+  chime(); burst(...mid(pal), 12); say.textContent = LINES[line++ % LINES.length]; say.classList.add('on');
+  clearTimeout(hush); hush = setTimeout(() => say.classList.remove('on'), 4000);
+};
+
+/* ---------- Тірі сурет: 4 кадр ---------- */
+const lv = $('#live'), fr = lv.querySelector('i'); let ft, fi = 0;
+const POS = ['0 0', '100% 0', '100% 100%', '0 100%'];
+const frame = () => { fr.style.backgroundPosition = POS[fi++ % 4]; };
+const liveOn = () => { clearInterval(ft); lv.classList.add('on'); frame(); ft = setInterval(frame, 230); };
+const liveOff = () => { clearInterval(ft); lv.classList.remove('on'); };
+lv.addEventListener('pointerdown', liveOn);
+for (const e of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) lv.addEventListener(e, liveOff);
+lv.addEventListener('contextmenu', e => e.preventDefault());
+lv.addEventListener('keydown', e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) liveOn(); });
+lv.addEventListener('keyup', liveOff);
+
+/* ---------- Куәгер ---------- */
+$('.spot').onclick = e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); if (o) chime(); };
+
+/* ---------- Жұлдызды жүз ---------- */
+const spark = e => add(Array.from({ length: 4 }, () => ({ x: e.clientX + rnd(-12, 12), y: e.clientY + rnd(-12, 12), vx: rnd(-1.6, 1.6), vy: rnd(-2, 1), g: .07, a: rnd(0, 6), s: rnd(-.1, .1), r: rnd(5, 15), c: ['#fff', '#ffe9a8', '#ffc21a'][rnd(0, 3) | 0], life: rnd(35, 75), star: true })));
+$('#glow').addEventListener('pointermove', spark); $('#glow').addEventListener('pointerdown', spark);
+
+/* ---------- 28 секунд ---------- */
+const NAMES = ['Шөжегім', 'Күнім', 'Айым', 'Жұлдызым', 'Жан сәулем', 'Ақ еркем', 'Аяулым', 'Ардағым', 'Жарығым', 'Қарлығашым', 'Аққуым', 'Құралайым', 'Ботақаным', 'Қызғалдағым', 'Гүлім', 'Көктемім', 'Арманым', 'Тынысым', 'Нәзігім', 'Інжу-маржаным', 'Асылым', 'Сұлуым', 'Еркежаным', 'Қуанышым', 'Бақытым', 'Жүрегім', 'Жаным', 'Жалғызым'];
+const st = $('#start'), num = $('#num'), words = $('#words');
+st.onclick = () => {
+  let i = 0; words.innerHTML = ''; $('#open').textContent = ''; $('#wait').classList.remove('go'); num.textContent = 28; st.disabled = true; st.textContent = 'Санап жатырмын…';
+  const id = setInterval(() => {
+    const li = document.createElement('li'); li.textContent = NAMES[i++]; words.append(li); num.textContent = 28 - i;
+    if (i === 28) {
+      clearInterval(id); $('#wait').classList.add('go');
+      $('#open').textContent = 'Жол ашық! Енді бүкіл өмірді қол ұстасып бірге өтейік.';
+      st.disabled = false; st.textContent = 'Тағы бір рет'; burst(...mid(num), 70); chime();
+    }
+  }, 1000);
+};
+
+/* ---------- Жеті гүл ---------- */
+const WISH = [
+  'Маңдайыңнан бақ таймасын, басыңнан шуақ кетпесін.',
+  'Жүзіңнен күлкі, жүрегіңнен жылу үзілмесін.',
+  'Арманың асқар таудай биік, жолың ақ жібектей майда болсын.',
+  'Көңілің көктемдей жайнап, көзің тек қуаныштан жасаурасын.',
+  'Қадамың құтты, сапарың сәтті, әр таңың арайлы болсын.',
+  'Айналаңнан мейірім, дастарқаныңнан береке арылмасын.',
+  'Ал менің өз тілегім біреу-ақ: әр туған күніңде қасыңда мен болайын.'];
+const CC = [['#ffb3c9', '#f7799d', '#c9265f'], ['#ffe1cf', '#ffc0a8', '#e87a72'], ['#e9c8f7', '#c993e6', '#8a4bb5'], ['#fff3f6', '#ffd3df', '#f28aa9'], ['#f7698f', '#d63c72', '#961746'], ['#ffe9b8', '#ffd085', '#ee9a55'], ['#ff9dbb', '#e84c80', '#a3164a']];
+const box = $('#roses'); let opened = 0;
+box.innerHTML = CC.map((c, i) => `<button aria-label="${i + 1}-гүлді ашу">${rose(...c)}</button>`).join('');
+[...box.children].forEach((b, i) => b.onclick = () => {
+  if (b.className) return;
+  burst(...mid(b), 36); chime(); b.className = 'got'; b.textContent = WISH[i]; b.removeAttribute('aria-label');
+  if (++opened === 7) setTimeout(() => rain(90), 500);
+});
+
+/* ---------- Торт, шамдар, жұлдыздар ---------- */
+const sky = $('#sky'), sc = sky.getContext('2d'); let SW, SH, stars = [], shape = 0, seen = false, lit = false, timer;
+const SHAPES = ['Шөжегім', '♥', 'Сүйемін'];
+const resize = () => {
+  [FW, FH] = fit(fx); [SW, SH] = fit(sky);
+  stars = Array.from({ length: SW < 700 ? 800 : 1500 }, () => { const x = rnd(0, SW), y = rnd(0, SH); return { x, y, hx: x, hy: y, tx: x, ty: y, r: rnd(.6, 1.7), p: rnd(0, 6), on: false }; });
+  if (lit) form(SHAPES[shape % 3]);
+};
+const form = txt => {
+  if (SW < 120) return;
+  const c = document.createElement('canvas'), w = c.width = Math.min(SW - 24, 900) | 0, h = c.height = 230, x = c.getContext('2d', { willReadFrequently: true }), pts = [];
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (txt === '♥') { x.translate(w / 2, 40); x.scale(1.5, 1.5); x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(0, -12, -62, -12, -62, 32); x.bezierCurveTo(-62, 70, -20, 88, 0, 115); x.bezierCurveTo(20, 88, 62, 70, 62, 32); x.bezierCurveTo(62, -12, 0, -12, 0, 30); x.fill(); }
+  else { let s = 215; do { s -= 4; x.font = s + 'px "Pacifico",cursive'; } while (x.measureText(txt).width > w - 60 && s > 20); x.fillText(txt, w / 2, h / 2); }
+  const d = x.getImageData(0, 0, w, h).data;
+  for (let j = 0; j < h; j += 3) for (let i = 0; i < w; i += 3) if (d[(j * w + i) * 4 + 3] > 128) pts.push([i, j]);
+  for (let i = pts.length - 1; i > 0; i--) { const k = Math.random() * (i + 1) | 0;[pts[i], pts[k]] = [pts[k], pts[i]]; }
+  // Сөз тақырып пен шамдардың арасындағы бос аспанға түседі
+  const cake = $('.cake'), oy = cake.offsetTop + 100 - h / 2 + 10, use = stars.length * .85 | 0;
+  stars.forEach((s, i) => { s.on = i < use && pts.length > 0; if (s.on) { const q = pts[i % pts.length]; s.tx = (SW - w) / 2 + q[0]; s.ty = oy + q[1]; } else { s.tx = s.hx; s.ty = s.hy; } });
+};
+const twinkle = t => {
+  if (!seen) return;
+  sc.clearRect(0, 0, SW, SH);
+  for (const s of stars) {
+    const k = calm ? 1 : .045; s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k;
+    sc.globalAlpha = s.on ? .8 + .2 * Math.sin(t / 300 + s.p) : .35 + .35 * Math.sin(t / 700 + s.p);
+    sc.fillStyle = s.on ? '#ffd9e4' : '#fff'; sc.beginPath(); sc.arc(s.x, s.y, s.on ? (SW < 700 ? 1.15 : 1.7) : s.r, 0, 7); sc.fill();
+  }
+  requestAnimationFrame(twinkle);
+};
+const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(twinkle); }); io.observe(sky);
+let oldW = 0; const ro = new ResizeObserver(() => { if (innerWidth !== oldW || sky.clientHeight !== SH) { oldW = innerWidth; resize(); } }); ro.observe(sky);
+addEventListener('resize', () => { [FW, FH] = fit(fx); move(); });
+
+const candles = $('#candles'), T0 = $('#wishT').textContent, P0 = $('#wishP').textContent;
+const light = () => {
+  lit = false; clearInterval(timer); shape = 0; stars.forEach(s => { s.on = false; s.tx = s.hx; s.ty = s.hy; });
+  $('#wishT').textContent = T0; $('#wishP').textContent = P0; $('#again').hidden = true;
+  candles.innerHTML = '<button aria-label="Шамды сөндіру"></button>'.repeat(5);
+};
+candles.onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.className) return;
+  b.className = 'out'; b.setAttribute('aria-label', 'Шам сөнді');
+  const [x, y] = mid(b);
+  add(Array.from({ length: 9 }, () => ({ x, y: y - 30, vx: rnd(-.6, .6), vy: rnd(-2.4, -1), g: -.01, a: 0, s: .03, r: rnd(3, 8), c: '#ffe9a8', life: rnd(40, 70), star: true })));
+  if (candles.querySelector('button:not(.out)')) return;
+  lit = true; $('#wishT').textContent = 'Тілегің қабыл болсын!';
+  $('#wishP').textContent = 'Енді аспанға қарашы. Менің аспанымда сенің атың осылай жазылған.';
+  $('#again').hidden = false;
+  const go = () => { if (!lit) return; form(SHAPES[0]); clearInterval(timer); timer = setInterval(() => form(SHAPES[++shape % 3]), 6000); };
+  document.fonts.load('80px "Pacifico"', 'Шөжегім').then(go, go);
+};
+$('#again').onclick = light;
+light(); move();
+}
+</script>
+</body>
+</html>
