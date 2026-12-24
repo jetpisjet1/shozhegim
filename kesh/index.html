@@ -165,7 +165,7 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
   <p class="lead" id="lead1">Жүрек соғысы жиілеп, сәттер санаулы қалды</p>
   <div class="timer" role="timer"><div><b>00</b><span>күн</span></div><div><b>00</b><span>сағат</span></div><div><b>00</b><span>минут</span></div><div><b>10</b><span>секунд</span></div></div>
   <button class="go" id="open1" aria-disabled="true">Сыйлыққа жол ашу</button>
-  <p class="sub" id="st1" aria-live="polite">Санақ біткенде есік ашылады</p>
+  <p class="sub" id="st1" aria-live="polite">Түн ортасында есік ашылады</p>
 </section>
 
 <section class="stage">
@@ -217,7 +217,7 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
 
 <section class="stage">
   <h2 class="big" tabindex="-1">Туған күнің құтты болсын, шөжегім!</h2>
-  <p class="lead">Күлкімнің себебі, көңілімнің көктемі болғаның үшін рақмет. Әр күнің шаттыққа, әр түнің тыныштыққа толсын.</p>
+  <p class="lead">Он сегіз жасың бақытқа бастасын! Күлкімнің себебі, көңілімнің көктемі болғаның үшін рақмет. Әр күнің шаттыққа, әр түнің тыныштыққа толсын.</p>
   <p class="sub">Аспанды түртіп, өзің де отшашу атып көр</p>
   <button class="go" data-next>Махаббат ағашын өсіру</button>
 </section>
@@ -245,9 +245,10 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
 {
 /* ================= БАПТАУ / НАСТРОЙКИ =================
    BIRTHDAY: дата дня рождения, например '2027-03-14T00:00:00+05:00' (время Казахстана).
-             Пока пусто, вместо дней идёт короткий отсчёт 10 секунд.
+             Если пусто, вместо дней идёт короткий отсчёт 10 секунд.
+             Посмотреть сайт раньше срока: добавьте к адресу #test
    src у песни: положите свой mp3 рядом с index.html и впишите имя файла, например 'song.mp3'. */
-const BIRTHDAY = '';
+const BIRTHDAY = '2026-12-25T00:00:00+05:00';
 const SONGS = [
   { name: 'Туған күн әні', by: 'Музыкалық қобдиша', src: '' },
   { name: 'Ай сонатасы', by: 'Людвиг ван Бетховен', src: '' },
@@ -344,12 +345,12 @@ $('#tracks').innerHTML = SONGS.map(() => '<button aria-pressed="false"><span cla
 $('#mus').onclick = () => setSong(song >= 0 ? -1 : lastSong);
 
 /* ---------- 1. Санақ ---------- */
-const target = BIRTHDAY ? new Date(BIRTHDAY).getTime() : Date.now() + 10500, nums = $$('.timer b'), o1 = $('#open1');
+const target = BIRTHDAY && location.hash !== '#test' ? new Date(BIRTHDAY).getTime() : Date.now() + 10500, nums = $$('.timer b'), o1 = $('#open1');
 const count = () => {
   const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
   [s / 86400 | 0, (s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60].forEach((v, i) => nums[i].textContent = String(v).padStart(2, '0'));
   if (s) return setTimeout(count, 250);
-  o1.setAttribute('aria-disabled', 'false'); $('#lead1').textContent = 'Дәл осы күні жарық дүниеге сен келдің'; $('#st1').textContent = 'Уақыт келді. Есік сен үшін ашық';
+  o1.setAttribute('aria-disabled', 'false'); $('#lead1').textContent = 'Он сегіз жыл бұрын дәл осы күні жарық дүниеге сен келдің'; $('#st1').textContent = 'Уақыт келді. Есік сен үшін ашық';
   if (cur === 0) { boom(W * .3, H * .3); boom(W * .7, H * .35, 70, true); }
 };
 o1.onclick = () => o1.getAttribute('aria-disabled') === 'false' && show(1);
