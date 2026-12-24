@@ -36,8 +36,15 @@ nav b{font:600 20px/1 var(--caps);color:var(--gold)}
 #mus.on i{animation:eq .7s infinite alternate}#mus i:nth-child(2){animation-delay:-.3s!important}#mus i:nth-child(3){animation-delay:-.5s!important}
 @keyframes eq{to{height:20px}}
 
-.stage{position:fixed;inset:0;padding:88px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;text-align:center;overflow:hidden auto;opacity:0;visibility:hidden;transform:scale(.94);filter:blur(14px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s,visibility 0s .9s}
-.stage.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.25s,.25s,.25s,0s}
+.stage{position:fixed;inset:0;padding:88px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;text-align:center;overflow:hidden auto;opacity:0;visibility:hidden}
+.stage.on{opacity:1;visibility:visible;transition:opacity .4s}
+/* Элементтер бірінен соң бірі қалқып шығады */
+@keyframes rise{from{opacity:0;translate:0 46px;filter:blur(8px)}}
+.stage.on>*:not(.heart,.float){animation:rise .9s var(--w,.2s) cubic-bezier(.2,.8,.2,1) backwards}
+.stage.on>.big{animation:rise .9s var(--w,.2s) cubic-bezier(.2,.8,.2,1) backwards,shine 9s linear infinite}
+.stage>:nth-child(2){--w:.32s}.stage>:nth-child(3){--w:.44s}.stage>:nth-child(4){--w:.56s}.stage>:nth-child(n+5){--w:.66s}
+#wipe{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
+#wipe.busy{pointer-events:auto}
 .stage>*{flex:none}
 .big{font:600 clamp(38px,7.4vw,86px)/1.04 var(--caps);max-width:14em;text-wrap:balance;padding:0 .06em .08em;background:linear-gradient(100deg,#fff3df,var(--gold) 28%,var(--rose) 50%,var(--gold) 72%,#fff3df);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite;outline:0}
 @keyframes shine{to{background-position:-220% 0}}
@@ -77,6 +84,11 @@ nav b{font:600 20px/1 var(--caps);color:var(--gold)}
 .flash{position:fixed;inset:0;background:#fff3df;opacity:0;pointer-events:none;z-index:30}
 .flash.on{animation:fl 1.5s}
 @keyframes fl{35%{opacity:.95}}
+
+#yt{position:fixed;right:16px;bottom:16px;width:200px;height:200px;z-index:15;border:1px solid var(--gold);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 40px #ecc89144;display:none}
+.yt #yt{display:block}
+#yt iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:1000px){.yt .stage{padding-bottom:236px}}
 
 /* 3 */
 .float{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -145,6 +157,7 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
   .float img{opacity:.36}
   #bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:29vw}
   #bento .l{grid-row:span 3}
+  #yt{right:auto;left:calc(50% - 100px);bottom:12px}.yt .stage{padding-bottom:232px}
   nav{padding-left:16px}#dots button{width:20px}
   .screen{aspect-ratio:3/4;width:min(100%,calc((100dvh - 400px)*.75))}
   #cap{font-size:18px}
@@ -238,7 +251,9 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
   <button class="go" id="closeL">Хатты жүрекке сақтау</button>
 </dialog>
 <dialog id="box" aria-label="Сурет"><img alt=""><p class="lead"></p><div class="row"><button class="go" id="prev">Алдыңғы</button><button class="go" id="shut">Жабу</button><button class="go" id="next">Келесі</button></div></dialog>
+<div id="yt"></div>
 <div class="flash"></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
 <canvas id="front" aria-hidden="true"></canvas>
 
 <script>
@@ -247,12 +262,12 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
    BIRTHDAY: дата дня рождения, например '2027-03-14T00:00:00+05:00' (время Казахстана).
              Если пусто, вместо дней идёт короткий отсчёт 10 секунд.
              Посмотреть сайт раньше срока: добавьте к адресу #test
-   src у песни: положите свой mp3 рядом с index.html и впишите имя файла, например 'song.mp3'. */
+   yt у песни: код видео с YouTube, то, что стоит в ссылке после watch?v= */
 const BIRTHDAY = '2026-12-25T00:00:00+05:00';
 const SONGS = [
-  { name: 'Туған күн әні', by: 'Музыкалық қобдиша', src: '' },
-  { name: 'Ай сонатасы', by: 'Людвиг ван Бетховен', src: '' },
-  { name: 'Канон', by: 'Иоганн Пахельбель', src: '' }];
+  { name: 'Люби меня', by: 'Miyagi & Эндшпиль, Симптом', yt: 'l0ix5DSE6VI' },
+  { name: 'Дәруменім', by: 'Абзал Утешов', yt: 'Vuq2gbQI1P0' },
+  { name: 'Туған күн әні', by: 'Музыкалық қобдиша', score: 0 }];
 /* ===================================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], rnd = (a, b) => a + Math.random() * (b - a);
@@ -260,11 +275,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PLAY = '<path d="M7 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 
 /* ---------- Фон мен ұшқындар ---------- */
-const sky = $('#sky'), front = $('#front'), sc = sky.getContext('2d'), fc = front.getContext('2d');
+const sky = $('#sky'), front = $('#front'), wipe = $('#wipe'), wc = wipe.getContext('2d'), sc = sky.getContext('2d'), fc = front.getContext('2d');
 let W, H, dust = [], bits = [], cur = -1, seen = 0;
 const size = () => {
   const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-  for (const c of [sky, front]) { c.width = W * r; c.height = H * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); }
+  for (const c of [sky, front, wipe]) { c.width = W * r; c.height = H * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); }
   dust = Array.from({ length: Math.min(150, W * H / 6500 | 0) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: Math.random() < .1 ? rnd(2, 4) : rnd(.4, 1.5), v: rnd(.04, .26), p: rnd(0, 6), c: Math.random() < .3 ? '#f2a6a6' : '#ffe6bb' }));
 };
 size(); addEventListener('resize', size);
@@ -298,18 +313,45 @@ requestAnimationFrame(tick);
 /* ---------- Сахналар ---------- */
 const stages = $$('.stage'), dots = $('#dots'), enter = {}, leave = {};
 dots.innerHTML = stages.map((s, i) => `<button aria-label="${i + 1}-бет" disabled></button>`).join('');
-const show = n => {
-  if (n === cur) return; leave[cur]?.(); cur = n; seen = Math.max(seen, n);
+const swap = n => {
+  leave[cur]?.(); cur = n; seen = Math.max(seen, n);
   stages.forEach((s, i) => s.classList.toggle('on', i === n));
   [...dots.children].forEach((d, i) => { d.disabled = i > seen; d.className = i === n ? 'now' : i <= seen ? 'seen' : ''; });
   stages[n].scrollTop = 0; if (n || seen) setTimeout(() => cur === n && stages[n].querySelector('[tabindex]').focus({ preventScroll: true }), 350);
   enter[n]?.();
 };
+/* Бетаралық ауысу: басқан жерден жүрек өсіп экранды жабады, сосын ортасынан келесі бет ашылады */
+let busy = false, px = innerWidth / 2, py = innerHeight / 2;
+addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; }, true);
+const LAYERS = ['#f2a6a6', '#ecc891', '#a83252', '#2c0e19'], ease = k => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+const blob = (x, y, r, c) => { if (r <= 0) return; wc.save(); wc.translate(x, y); wc.rotate(Math.sin(r / 260) * .12); wc.fillStyle = c; heartPath(wc, r); wc.restore(); };
+const show = (n, plain) => {
+  if (n === cur || busy) return;
+  if (calm || cur < 0 || plain) return swap(n);
+  busy = true; wipe.className = 'busy';
+  const x = px, y = py, far = Math.hypot(W, H) / .5, IN = 620, OUT = 900, t0 = performance.now(); let done = false;
+  for (let i = 0; i < 26; i++) { const a = rnd(0, 6.283), v = rnd(2, 8); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .05, dr: .97, r: rnd(4, 10), c: HUES[rnd(0, 5) | 0], life: rnd(60, 110), a, h: true }); }
+  const step = now => {
+    const t = now - t0; wc.clearRect(0, 0, W, H);
+    if (t < IN) LAYERS.forEach((c, i) => blob(x, y, far * ease((t - i * 75) / (IN - 225)) ** 1.6, c));
+    else {
+      if (!done) { done = true; swap(n); boom(W / 2, H / 2, 90, true); }
+      const k = (t - IN) / OUT;
+      if (k >= 1) { busy = false; wipe.className = ''; return; }
+      wc.fillStyle = LAYERS[3]; wc.fillRect(0, 0, W, H);
+      [2, 1, 0].forEach((q, i) => blob(W / 2, H / 2, far * ease(k * 1.35 - i * .07) ** 1.8, LAYERS[q]));
+      wc.globalCompositeOperation = 'destination-out'; blob(W / 2, H / 2, far * ease(k * 1.35 - .25) ** 1.8, '#000'); wc.globalCompositeOperation = 'source-over';
+      wc.globalAlpha = 1;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
 [...dots.children].forEach((d, i) => d.onclick = () => show(i));
 $$('[data-next]').forEach(b => b.onclick = () => show(cur + 1));
 
 /* ---------- Әуен ---------- */
-let ac, bus, live = [], loop, song = -1, tag;
+let ac, bus, live = [], loop, song = -1;
 const note = (m, at, v = .2, d = 2) => {
   const f = 440 * 2 ** ((m - 69) / 12);
   for (const [k, a, l] of [[1, 1, 1], [2, .22, .6], [3, .1, .35]]) {
@@ -319,18 +361,17 @@ const note = (m, at, v = .2, d = 2) => {
   }
 };
 const SCORE = [
-  t => { for (const [n, d] of [[0,.75],[0,.25],[2,1],[0,1],[5,1],[4,2],[0,.75],[0,.25],[2,1],[0,1],[7,1],[5,2],[0,.75],[0,.25],[12,1],[9,1],[5,1],[4,1],[2,1],[10,.75],[10,.25],[9,1],[5,1],[7,1],[5,3]]) { note(72 + n, t); if (d >= 1) note(60 + n, t, .08); t += d * .62; } return t + 1; },
-  t => { // бірінші бөлімнің алғашқы төрт тактісі
-    const A = [56, 61, 64], bars = [[37, [A, A, A, A]], [35, [A, A, A, A]], [33, [[57, 61, 64], [57, 61, 64], [57, 62, 66], [57, 62, 66]], 30], [32, [[56, 60, 66], [56, 61, 64], [56, 61, 63], [54, 60, 63]]]];
-    for (let k = 0; k < 2; k++) for (const [b, tr, b2] of bars) { note(b + 12, t, .13, 4); if (b2) note(b2 + 12, t + 2.16, .13, 3); for (const c of tr) for (const m of c) { note(m, t, .15, 2); t += .36; } } return t; },
-  t => { // Канон: бас, арпеджио, екі дауыс
-    const ch = [[50, 54, 57], [45, 49, 52], [47, 50, 54], [42, 45, 49], [43, 47, 50], [38, 42, 45], [43, 47, 50], [45, 49, 52]], m1 = [78, 76, 74, 73, 71, 69, 71, 73], m2 = [74, 73, 71, 69, 67, 66, 67, 64];
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) { const c = ch[i]; note(m1[i], t, .15, 2.4); if (r) note(m2[i], t, .1, 2.2); [0, 1, 2, 1].forEach((q, j) => note(c[q] + 12, t + j * .34, .08, 1.4)); if (r === 2) note(m1[i] + 12, t + .68, .05, 1.4); t += 1.36; } return t + .6; }];
-const hush = () => { clearTimeout(loop); live.forEach(o => { try { o.stop(); } catch {} }); live = []; tag?.pause(); };
+  t => { for (const [n, d] of [[0,.75],[0,.25],[2,1],[0,1],[5,1],[4,2],[0,.75],[0,.25],[2,1],[0,1],[7,1],[5,2],[0,.75],[0,.25],[12,1],[9,1],[5,1],[4,1],[2,1],[10,.75],[10,.25],[9,1],[5,1],[7,1],[5,3]]) { note(72 + n, t); if (d >= 1) note(60 + n, t, .08); t += d * .62; } return t + 1; }];
+const hush = () => { clearTimeout(loop); live.forEach(o => { try { o.stop(); } catch {} }); live = []; $('#yt').innerHTML = ''; document.body.classList.remove('yt'); };
 const start = () => {
-  if (SONGS[song].src) { tag ??= new Audio(); if (!tag.src.endsWith(encodeURI(SONGS[song].src))) tag.src = SONGS[song].src; tag.loop = true; tag.play().catch(() => {}); return; }
+  const { yt, name, score } = SONGS[song];
+  if (yt) { // YouTube-тың ресми ойнатқышы
+    const f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = `https://www.youtube.com/embed/${yt}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${yt}`;
+    $('#yt').append(f); document.body.classList.add('yt'); return;
+  }
   if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); bus = ac.createGain(); bus.gain.value = .55; const d = ac.createDelay(1), f = ac.createGain(); d.delayTime.value = .33; f.gain.value = .26; bus.connect(ac.destination); bus.connect(d); d.connect(f).connect(d); f.connect(ac.destination); }
-  ac.resume(); const n = song, run = () => { live = []; const end = SCORE[n](ac.currentTime + .1); loop = setTimeout(run, (end - ac.currentTime) * 1000); }; run();
+  ac.resume(); const n = score, run = () => { live = []; const end = SCORE[n](ac.currentTime + .1); loop = setTimeout(run, (end - ac.currentTime) * 1000); }; run();
 };
 const setSong = i => {
   hush(); song = i; if (i >= 0) { lastSong = i; start(); }
@@ -340,7 +381,7 @@ let lastSong = 0;
 $('#tracks').innerHTML = SONGS.map(() => '<button aria-pressed="false"><span class="disc"></span><span><strong></strong><small></small></span></button>').join('');
 [...$('#tracks').children].forEach((b, i) => {
   b.querySelector('strong').textContent = SONGS[i].name; b.querySelector('small').textContent = SONGS[i].by;
-  b.onclick = () => { setSong(song === i ? -1 : i); if (song >= 0) $('#st2').textContent = 'Керемет таңдау! Енді қорапты түрт'; };
+  b.onclick = () => { setSong(song === i ? -1 : i); if (song >= 0) $('#st2').textContent = SONGS[song].yt ? 'Енді қорапты түрт. Ән өзі басталмаса, бұрыштағы ойнатқышты бас' : 'Керемет таңдау! Енді қорапты түрт'; stages[1].scrollTo({ top: 9999, behavior: 'smooth' }); };
 });
 $('#mus').onclick = () => setSong(song >= 0 ? -1 : lastSong);
 
@@ -360,7 +401,7 @@ const gift = $('#gift'), flash = $('.flash');
 gift.onclick = () => {
   if (gift.className) return; if (song < 0) setSong(0);
   gift.className = 'boom'; const r = gift.getBoundingClientRect(); boom(r.x + r.width / 2, r.y + r.height / 2, 110, true); flash.classList.add('on');
-  setTimeout(() => show(2), 650); setTimeout(() => { gift.className = ''; flash.classList.remove('on'); }, 2200);
+  setTimeout(() => show(2, true), 650); setTimeout(() => { gift.className = ''; flash.classList.remove('on'); }, 2200);
 };
 
 /* ---------- 3. Хат ---------- */
